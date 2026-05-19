@@ -33,20 +33,12 @@ const saveConfig = (state) => {
   } catch (e) {}
 }
 
-const fmtDate = (d) => d.toISOString().slice(0, 10)
-
 const buildUrl = (loc, days) => {
   const tz = encodeURIComponent(loc.tz || 'auto')
   const fields = 'precipitation_sum,et0_fao_evapotranspiration'
-  if (days <= 92) {
-    const past = Math.max(0, days - 1)
-    return `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}` +
-           `&daily=${fields}&past_days=${past}&forecast_days=1&timezone=${tz}`
-  }
-  const end = new Date()
-  const start = new Date(); start.setDate(start.getDate() - (days - 1))
-  return `https://archive-api.open-meteo.com/v1/archive?latitude=${loc.lat}&longitude=${loc.lon}` +
-         `&daily=${fields}&start_date=${fmtDate(start)}&end_date=${fmtDate(end)}&timezone=${tz}`
+  const past = Math.max(0, days - 1)
+  return `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}` +
+         `&daily=${fields}&past_days=${past}&forecast_days=1&timezone=${tz}`
 }
 
 const sumArray = (arr) => (arr || []).reduce((a, b) => a + (b || 0), 0)

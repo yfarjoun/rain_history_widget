@@ -3,13 +3,11 @@
 An [Übersicht](https://tracesof.net/uebersicht/) widget that shows recent
 precipitation totals — and the climatic water balance — for one or more
 places on your macOS desktop, using [Open-Meteo](https://open-meteo.com/)'s
-free forecast + archive APIs.
+free forecast API.
 
 - **Multiple locations** — add any place via Open-Meteo's geocoding
   search; they stack in a single card.
 - **Time-window picker** — 1d / 7d / 14d / 30d / 90d, inclusive of today.
-  Uses the forecast endpoint (`past_days` + `forecast_days=1`) for windows
-  up to 92 days and falls back to the archive endpoint beyond that.
 - **Rain *and* net water** — alongside the rain total, each location shows
   `rain − ET₀` for the same window. Amber when the balance is negative
   (drying out), soft green when positive (gaining). This is the number to
@@ -167,10 +165,9 @@ read at 30–60 days.
   both `precipitation_sum` and `et0_fao_evapotranspiration` for each
   configured location and dispatching the results into state. Window and
   location changes trigger an immediate extra fetch.
-- For windows up to 92 days the forecast endpoint is used with
-  `past_days = N − 1` and `forecast_days = 1`, so today's day is included
-  (its value is observed-so-far + forecast-rest-of-day). Beyond 92 days
-  the archive endpoint takes over with explicit `start_date` / `end_date`.
+- The forecast endpoint is used with `past_days = N − 1` and
+  `forecast_days = 1`, so today is included in the window (its value
+  is observed-so-far + forecast-rest-of-day).
 - The geocoding API
   (`https://geocoding-api.open-meteo.com/v1/search?name=…`) returns
   lat/lon + IANA timezone, which gets passed through to the data query.
@@ -186,8 +183,6 @@ read at 30–60 days.
   can be significantly under-reported at a single point. A higher-res
   model picker would help; see [open-meteo.com](https://open-meteo.com/)
   for what's available in your region.
-- The archive endpoint (used for windows over 92 d) lags real time by
-  several days, so the most recent days of a 90 d+ window may read as 0.
 
 ---
 
